@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card large">
+    <h1>Discover Your Next Move</h1>
+    <p class="subtitle">Tell us about your background, and our AI will recommend the perfect skill and project for you.</p>
+
+    <!-- Display Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('recommend') }}">
+        <!-- Domain Pre-fill Dropdown -->
+        <div class="form-group" style="grid-column: 1 / -1; margin-bottom: 0.5rem; background: rgba(99, 102, 241, 0.1); padding: 1rem; border-radius: 10px; border: 1px dashed var(--primary-color);">
+            <label for="demo-profile" style="color: #818cf8;">Quick Fill Template (Optional)</label>
+            <select id="demo-profile" onchange="fillDemoData()">
+                <option value="">-- Select a Profile to Auto-Fill --</option>
+                <option value="it_student">IT / Computer Science Student</option>
+                <option value="healthcare">Healthcare / Medical</option>
+                <option value="finance">Finance / Business</option>
+                <option value="arts">Arts & Design</option>
+                <option value="engineering">Mechanical Engineering</option>
+            </select>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="qualifications">Highest Qualification / Degree</label>
+                <input type="text" id="qualifications" name="qualifications" placeholder="e.g. BTech Computer Science" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="skills">Current Skills (comma separated)</label>
+                <input type="text" id="skills" name="skills" placeholder="e.g. Python, SQL, Communication" required>
+            </div>
+
+            <div class="form-group">
+                <label for="certifications">Any Certifications?</label>
+                <input type="text" id="certifications" name="certifications" placeholder="e.g. AWS Cloud Practitioner">
+            </div>
+
+            <div class="form-group">
+                <label for="interests">Key Interests</label>
+                <input type="text" id="interests" name="interests" placeholder="e.g. Artificial Intelligence, Healthcare, Marketing" required>
+            </div>
+
+            <div class="form-group">
+                <label for="languages">Languages Known</label>
+                <input type="text" id="languages" name="languages" placeholder="e.g. English, Spanish" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subjects">Favorite Subjects / Core Knowledge</label>
+                <input type="text" id="subjects" name="subjects" placeholder="e.g. Mathematics, Biology, History" required>
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label for="preferred_skill">Preferred Skill / Goal (Optional)</label>
+                <input type="text" id="preferred_skill" name="preferred_skill" placeholder="e.g. I really want to learn Web Development">
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Get Recommendation</button>
+    </form>
+</div>
+
+<script>
+    const demoData = {
+        'it_student': {
+            qualifications: 'BTech Computer Science',
+            skills: 'Python, Statistics, Machine Learning',
+            certifications: 'TensorFlow Developer',
+            interests: 'Artificial Intelligence, Data Modeling',
+            languages: 'English, Python, R',
+            subjects: 'Linear Algebra, Calculus, DS & Algorithms',
+            preferred_skill: 'Deep Learning'
+        },
+        'healthcare': {
+            qualifications: 'BSc Nursing',
+            skills: 'Patient Care, CPR, Medical Terminology',
+            certifications: 'Basic Life Support (BLS)',
+            interests: 'Helping People, Medical Research',
+            languages: 'English, Spanish',
+            subjects: 'Anatomy, Physiology, Pharmacology',
+            preferred_skill: 'Health Informatics'
+        },
+        'finance': {
+            qualifications: 'MBA Finance',
+            skills: 'Accounting, Financial Modeling, Excel',
+            certifications: 'CFA Level 1',
+            interests: 'Stock Market, Investments, Wealth Management',
+            languages: 'English',
+            subjects: 'Corporate Finance, Economics',
+            preferred_skill: 'Quantitative Finance'
+        },
+        'arts': {
+            qualifications: 'BA Fine Arts',
+            skills: 'Sketching, Painting, Digital Illustration',
+            certifications: 'Adobe Certified Professional',
+            interests: 'Digital Media, Visual Storytelling',
+            languages: 'English, French',
+            subjects: 'Art History, Color Theory, Typography',
+            preferred_skill: 'UI/UX Design'
+        },
+        'engineering': {
+            qualifications: 'BTech Mechanical Engineering',
+            skills: 'AutoCAD, SolidWorks, Thermodynamics',
+            certifications: 'Certified SolidWorks Associate',
+            interests: 'Automotive Design, Robotics',
+            languages: 'English, German',
+            subjects: 'Mechanics, Fluid Dynamics, Materials Science',
+            preferred_skill: 'Finite Element Analysis'
+        }
+    };
+
+    function fillDemoData() {
+        const profile = document.getElementById('demo-profile').value;
+        if (profile && demoData[profile]) {
+            const data = demoData[profile];
+            document.getElementById('qualifications').value = data.qualifications;
+            document.getElementById('skills').value = data.skills;
+            document.getElementById('certifications').value = data.certifications;
+            document.getElementById('interests').value = data.interests;
+            document.getElementById('languages').value = data.languages;
+            document.getElementById('subjects').value = data.subjects;
+            document.getElementById('preferred_skill').value = data.preferred_skill;
+        } else {
+            // clear form
+            document.getElementById('qualifications').value = '';
+            document.getElementById('skills').value = '';
+            document.getElementById('certifications').value = '';
+            document.getElementById('interests').value = '';
+            document.getElementById('languages').value = '';
+            document.getElementById('subjects').value = '';
+            document.getElementById('preferred_skill').value = '';
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card large">
+    <h1>Your Recommendation History</h1>
+    <p class="subtitle">Looking back at your past assessments</p>
+
+    <div style="max-height: 400px; overflow-y: auto; padding-right: 15px;">
+        {% if history %}
+            {% for item in history %}
+            <div class="explanation-card" style="margin-bottom: 1.5rem; padding: 1rem; border-left-color: var(--primary-color);">
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem;">{{ item.timestamp }}</p>
+                <h3 style="color: #818cf8; font-size: 1.2rem; margin-bottom: 0.5rem;">Skill: {{ item.recommended_skill }}</h3>
+                <p style="color: #fca5a5; margin-bottom: 0.5rem; font-weight: bold;">Projects to Explore:</p>
+                <ul style="color: var(--text-secondary); margin-bottom: 0.5rem; margin-left: 1.5rem; font-size: 0.9rem;">
+                    {% for project in item.recommended_project %}
+                        <li>{{ project }}</li>
+                    {% endfor %}
+                </ul>
+                <p style="font-size: 0.9rem;">{{ item.explanation }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align: center; color: var(--text-secondary);">No history found yet. Go get a recommendation!</p>
+        {% endif %}
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{{ url_for('index') }}" class="btn btn-primary" style="text-decoration: none;">Back Home</a>
+    </div>
+</div>
+{% endblock %}
